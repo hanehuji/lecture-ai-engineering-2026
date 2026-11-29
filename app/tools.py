@@ -137,7 +137,9 @@ def make_quiz(lecture: int) -> str:
     """
     terms = [term for term in load_glossary() if term["lecture"] == lecture]
     if not terms:
-        return f"第{lecture}回の用語は用語集にありません。"
+    #   raise ValueError(f"第{lecture}回の用語は用語集にありません。また、第{lecture}回の講義は存在しません。")
+    #    return f"第{lecture}回の講義は存在しません。"
+        return f"第{lecture}回の用語は用語集にありません。また、第{lecture}回の講義は存在しません。"
 
     term = random.choice(terms)
     return json.dumps(
