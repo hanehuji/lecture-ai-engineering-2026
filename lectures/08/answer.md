@@ -12,7 +12,7 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
-- 結果：
-- 気づき・疑問：
+- 取り組んだレベル：基礎
+- やったこと：gemini-3.1-flash-liteで3回呼び出し
+- 結果：意外だが、退行ケースの合格率、出典付与率に変化はなかった。ただ、`latency_sec`、`latency_sec_median`、`latency_sec_max`はどれも明確に大きくなった。特に`latency_sec_max`は2.94から10.15になり、大幅に大きくなってしまった。また、`requests_per_question`、`input_tokens`、`output_tokens`については、`requests_per_question`に変化はなく、そのほかの2つは大きくなった。`model_version`は、指定したgemini-3.1-flash-liteになった。
+- 気づき・疑問：gemini-3.1-flash-liteの方が`cost_usd`が小さくなるかと思っていたが、実際は0.0051373から0.01076875になった。最初はなぜかわからなかったが、3回分の推定額であるため1回当たりの金額はやはり小さいのだとわかった。
